@@ -1,38 +1,14 @@
-.container {
-    height: 100vh;
-    width: 100%;
-    display: absolute;
+.page {
+  min-height: calc(100vh - 3.5rem);
+  padding: 2rem 1rem;
+  background: #101828;
+  color: white;
 }
 
-.carta{
-    height: 100vh;
-    width: 100%;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    bottom: 50vh;
-    position: absolute;
-    justify-content: center;
-    align-items: center;
-    top: 15%;   
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: bold;
-}   
-
-.posicionCarta {
-    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
-    transition: transform 0.3s ease-in-out; 
-    box-sizing: border-box; 
-    padding: 10px;
-    width: 18%;
-}
-.posicionCarta:hover {
-    transform: scale(1.1);
-}
-
-.imgFont{
-    width:100%;
-    height: 185vh;;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: 1rem;
+  max-width: 66rem;
+  margin: 1.5rem auto 0;
 }

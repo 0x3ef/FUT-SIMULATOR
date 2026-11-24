@@ -1,10 +1,27 @@
-.card{
-    position: absolute;
-    background-color: gold;
-    display: flex;
-    margin: 0 auto;
-    width: 200px;
-    height:200px;
-    text-align: center;
-    padding-left: 10px;
+.card {
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  min-height: 12rem;
+  padding: 1rem;
+  border: 1px solid #e8c874;
+  border-radius: 0.75rem;
+  background: #f7e4a5;
+  color: #172332;
+}
+
+.card img {
+  width: 5rem;
+  height: 5rem;
+  object-fit: contain;
+  margin-bottom: 0.5rem;
+}
+
+.card h2 {
+  font-size: 1rem;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.9rem;
 }

@@ -1,48 +1,35 @@
-import {useState} from 'react';
-import Nvar from './../../Components/Nvar/Nvar';
+import { Link } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import Nvar from '../../Components/Nvar/Nvar';
+import Login from '../../Components/Login/Login';
+import Register from '../../Components/Register/Register';
+import { ShowLogin, ShowRegister } from '../../features/login/loginSlice';
 import styles from './Home.module.css';
-import styled from 'styled-components';
-import Login from './../../Components/Login/Login';
-import Register from './../../Components/Register/Register';
-import { useSelector, useDispatch } from 'react-redux';
-import {ShowLogin,ShowRegister} from './../../features/login/loginSlice';
 
-function Home() {
-  const [post] = useState([{
-      id: 1,
-      name: 'name 1'
-    }
-    ]);
-  const dispatch = useDispatch()
-  const handleClickL = () => {
-    dispatch(ShowLogin(true));
-  }; 
-  const handleClickR = () => {
-    dispatch(ShowRegister(true));
-  };
-  const loginState = useSelector((state) => state.login)
+export default function Home() {
+  const dispatch = useDispatch();
+  const { valueL, valueR } = useSelector(state => state.login);
+  const isSignedIn = useSelector(state => state.user.status === 'authenticated');
   return (
-    <div className={styles.container}>
-      {post.map((p, i) => (
-          <Nvar
-            key={p.id}
-            name={p.name}
-          />
-        ))}
-  
-      <h1 className={styles.title}>
-            F U T <br />
-            S I M U <br />
-            L A T O R 
-      </h1>
-      
-      <img className={styles.imageLogin}src="Home.jpeg"/>
-      <button className={styles.buttonJ} button onClick={handleClickL}>PLAY NOW</button>
-      {loginState.valueL === true && <Login />}
-      <button className={styles.buttonR} button onClick={handleClickR}>REGISTER</button>
-      {loginState.valueR === true && <Register />}
-    </div>
+    <>
+      <Nvar />
+      <main className={styles.hero}>
+        <img className={styles.image} src="/Home.jpeg" alt="" />
+        <section className={styles.content}>
+          <h1>FUT Simulator</h1>
+          <p>Pick your starting XI and see how it performs on the pitch.</p>
+          <div className={styles.actions}>
+            {isSignedIn ? <Link className="btn btn-primary" to="/HomeGame">Continue playing</Link> : (
+              <>
+                <button className="btn btn-primary" onClick={() => dispatch(ShowLogin(true))}>Play now</button>
+                <button className="btn btn-outline-light" onClick={() => dispatch(ShowRegister(true))}>Register</button>
+              </>
+            )}
+          </div>
+        </section>
+      </main>
+      {valueL && <Login />}
+      {valueR && <Register />}
+    </>
   );
 }
-
-export default Home;

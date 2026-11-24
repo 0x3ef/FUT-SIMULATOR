@@ -1,17 +1,11 @@
-import React from 'react'
-import './Card.module.css'
+import styles from './Card.module.css';
 
-function Card({name, imageSource, position}){
-    return (
-        <div className='card'style={{ backgroundColor: 'gold', color: 'black', padding: '20px' }} >
-            <img src = {imageSource} alt = "" ></img>
-            <div >
-                <h4> {name} </h4>
-                <p >  {position} </p>
-            </div>
-        </div>
-    )
+export default function Card({ name, image, position, rating, nation }) {
+  return (
+    <article className={styles.card}>
+      {image && <img src={`/${image}`} alt="" loading="lazy" />}
+      <h2>{name}</h2>
+      <p>{position} · {rating} · {nation}</p>
+    </article>
+  );
 }
-
-
-export default Card

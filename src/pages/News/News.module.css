@@ -1,114 +1,33 @@
-.container {
-    width: 100%;
-    height: 100vh;
-    position: absolute;
-    padding: 0px 0px 11px 0px;
-    display: flex;
-    top: 0;
-    left: 0;
-    background: rgba(0,0,0,0.5);
-    z-index: 1;
+.page {
+  min-height: calc(100vh - 3.5rem);
+  padding: 2rem 1rem;
+  background: #101828;
+  color: white;
 }
 
-.imageNews {
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 1rem;
+  max-width: 60rem;
+  margin: 1rem auto;
+  text-align: left;
+}
+
+.grid article {
+  overflow: hidden;
+  border: 1px solid #405371;
+  border-radius: 0.75rem;
+  background: #14213a;
+}
+
+.grid img {
   width: 100%;
-  height: 100%;
+  height: 12rem;
   object-fit: cover;
 }
 
-.title {
-    position: absolute;
-    top: 55px;
-    left: 300px;
-    font-size: 100px; 
-    color: white;
-    padding: 20px;
-    text-align: left;
-}
-.titleCar {
-  font-size: 20px;
-}
-
-.cards{
-    display: flex;
-    flex-wrap: wrap;
-    margin: auto;
-    border-radius: 20px;
-    flex-direction: column;
-    position: absolute;
-}
-
-.card1 {
-    width: 500px;
-    height: 150px;
-    background-color: white;
-    flex-direction: column;
-    border-radius:8px ;
-    margin: 15px;
-    overflow: hidden;
-    transition: 0.1S;
-    position: relative;
-    top: 200px;
-    left: 200px;
-}
-
-.card2 {
-    width: 500px;
-    height: 150px;
-    background-color: white;
-    flex-direction: column;
-    border-radius:8px ;
-    margin: 15px;
-    overflow: hidden;
-    transition: 0.1S;
-    position: relative;
-    top: 200px;
-    left: 100px;
-}
-
-.card3 {
-    width:500px;
-    height: 150px;
-    background-color: white;
-    flex-direction: column;
-    border-radius:8px ;
-    margin: 15px;
-    overflow: hidden;
-    transition: 0.1S;
-    position: relative;
-    top: 230px;
-    left: 50px;
-}
-
-.card1:hover{
-    transform: translateY(-10px);
-}
-.card2:hover{
-    transform: translateY(-10px);
-}
-
- 
-.boton1{
-    border-radius:25px ;
-    background-color: #37BED3;
-    border-color: #37BED3;
-    width: 200px;
-    height: 40px;
-    color: #5A00CD;
-    font-size: 15px;
-    font-family:  sans-serif;
-    font-weight: bold;
-    
-}
-.boton2{
-    border-radius:25px ;
-    background-color: #FF1995;
-    border-color: #FF1995;
-    width: 200px;
-    height: 40px;
-    color: #ffffff;
-    font-size: 15px;
-    font-family: sans-serif;
-    font-weight: bold;
-
+.grid h2,
+.grid p {
+  margin: 1rem;
 }
