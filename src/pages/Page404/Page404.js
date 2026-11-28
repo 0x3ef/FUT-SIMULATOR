@@ -1,11 +1,11 @@
+import { Link } from 'react-router-dom';
 import styles from './Page404.module.css';
 
-function Page404() {
+export default function Page404() {
   return (
-    <div className={styles.container}>
-      <img className={styles.imageLogin}src="page404.png"/>
-    </div>
+    <main className={styles.page}>
+      <h1>Page not found</h1>
+      <Link to="/">Return home</Link>
+    </main>
   );
 }
-
-export default Page404;

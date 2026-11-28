@@ -1,19 +1,18 @@
-import { createAsyncThunk,createSlice } from '@reduxjs/toolkit'
-import { getFirestore, doc, getDoc } from 'firebase/firestore';
+import { createSlice } from '@reduxjs/toolkit';
 
-const initialState = {
-    userId: null,
-}
-
-export const userSlice = createSlice({
+const userSlice = createSlice({
   name: 'user',
-  initialState,
+  initialState: { profile: null, status: 'loading' },
   reducers: {
-    setUserId: (state,action) => {
-       state.userId = action.payload; 
+    setUser(state, action) {
+      state.profile = action.payload;
+      state.status = action.payload ? 'authenticated' : 'anonymous';
+    },
+    setSessionError(state) {
+      state.status = 'error';
     },
   },
-})
+});
 
-export const {setUserId} = userSlice.actions
-export default userSlice.reducer
+export const { setUser, setSessionError } = userSlice.actions;
+export default userSlice.reducer;

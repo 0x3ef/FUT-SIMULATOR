@@ -1,56 +1,36 @@
-.container{
-    width: 100%;    
-    position: absolute;
-    padding: 0px 10px 11px 0px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #156fc7;
-    z-index: 2;
-}
-
-.title{
-    margin: 0;
-    font-size: 18px;
-    margin-left: 20px;
-    text-decoration: none; 
-    color: black;
-    font-family: Arial, sans-serif;
-    font-weight: bold;
-    font-size: 16px;
-    text-decoration: none;
-}
-
-.linea {
-  color: white;
-  text-decoration: none;
-  padding: 20px 20px;
-  padding-right: 50px;
-  font-family: Roboto;
-  font-size: 20px;
+.container {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  text-align: center;
+  gap: 0.5rem clamp(0.65rem, 4vw, 3rem);
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.5rem;
+  background: #0050a1;
+  color: white;
+}
+
+.container a,
+.container button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.container a:hover,
+.container button:hover {
+  text-decoration: underline;
 }
 
 .logo {
-  position: relative;
-  top: 1px;
-  left: 70px;
-  width: 100px;
-  height: 35px;
-  margin-right: 10px;
-}
-
-.loginButton {
-  font-size: 50%;
-  font-family: Roboto;
-  background: rgba(0,0,0,0);
-  color: white;
-  padding: 10px 20px;
-  padding-right: 60px;
-  font-weight: bold;
-  cursor: pointer;
-  border: none;
+  width: 5rem;
+  height: 2.5rem;
+  object-fit: contain;
 }

@@ -1,34 +1,20 @@
-import { useState } from "react";
-import { useSelector } from 'react-redux';
-import { useDispatch } from 'react-redux';
-import styles from './Nvar.module.css';
-import styled from "styled-components";
+import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
-import {ShowLogin} from './../../features/login/loginSlice';
-import Login from '../../Components/Login/Login';
+import { ShowLogin } from '../../features/login/loginSlice';
+import styles from './Nvar.module.css';
 
-function Nvar() {
-    const dispatch = useDispatch()
-    const handleClick = () => {
-      dispatch(ShowLogin(true));
-    };
-    return (
-        <div className={styles.container}>
-            <img src="Logo.png" className={styles.logo}/>            
-            <h1 className= {styles.title}>
-                <Link className={styles.linea} to = "/">Home</Link>
-            </h1>
-            <h1 className= {styles.title}>
-                <Link className={styles.linea} to = "/news">News</Link>
-            </h1>
-            <h1 className= {styles.title}>
-                <Link className={styles.linea} to = "/support">Support</Link>
-            </h1>
-            <h1>
-              <button className={styles.loginButton} onClick={handleClick}> Login</button>
-            </h1>
-        </div>
-    );
+export default function Nvar() {
+  const dispatch = useDispatch();
+  const isSignedIn = useSelector(state => state.user.status === 'authenticated');
+  return (
+    <nav className={styles.container} aria-label="Main navigation">
+      <Link to="/" aria-label="FUT Simulator home"><img src="/Logo.png" className={styles.logo} alt="" /></Link>
+      <Link to="/">Home</Link>
+      <Link to="/news">News</Link>
+      <Link to="/support">Support</Link>
+      {isSignedIn ? <Link to="/HomeGame">Game</Link> : (
+        <button type="button" onClick={() => dispatch(ShowLogin(true))}>Log in</button>
+      )}
+    </nav>
+  );
 }
-
-export default Nvar;

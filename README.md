@@ -1,70 +1,77 @@
-# Getting Started with Create React App
+# FUT Simulator
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Build your starting XI, appoint a captain, and test your squad against computer-controlled clubs.**
 
-## Available Scripts
+FUT Simulator is a single-player football squad builder with six formations, 17 demo player cards, and persistent match results. The React frontend and Express API run together, and SQLite stores accounts, sessions, squads, and results locally.
 
-In the project directory, you can run:
+## Quick start
 
-### `npm start`
+Install [Node.js 24.2 or later](https://nodejs.org/) and run the following commands from the repository root.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+git clone https://github.com/0x3ef/FUT-SIMULATOR.git
+cd FUT-SIMULATOR
+npm ci
+npm run build
+npm start
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Open **[http://127.0.0.1:3000](http://127.0.0.1:3000)** and choose **Register**. The server creates `data/fut.sqlite` on the first run. Anyone upgrading from the Firebase version starts with a new local account and an empty match record.
 
-### `npm test`
+## How to play
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. Open **Collection** to compare player positions, demo ratings, and nationalities.
+2. Open **Play** and choose a formation. Fill all 11 slots with distinct players who match their assigned positions.
+3. Choose a captain and select **Save squad**. Each teammate who shares the captain’s nationality contributes 10 chemistry points, up to 100.
+4. Select **Simulate match**. The server uses squad rating and chemistry to influence scoring chances for the fixture.
+5. Check **Recent matches** for your last 20 results or **Profile** for your full record. A win earns three points and a draw earns one. Silver Division starts at 10 points and Gold Division starts at 30.
 
-### `npm run build`
+## Development
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Run the API and the React development server in separate terminals.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Command | Purpose |
+| --- | --- |
+| `npm run start:api` | Serve the API at `http://127.0.0.1:3001`. |
+| `npm run dev` | Serve React at `http://localhost:3000` and proxy API requests to port 3001. |
+| `npm run test:api` | Test registration, login, session invalidation, lineup validation, match retries, and persistence. |
+| `npm test -- --watchAll=false` | Run the React tests once. |
+| `npm run build` | Write the production frontend to `build/`. |
+| `npm start` | Serve the production frontend and API on the same origin. |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Server settings
 
-### `npm run eject`
+| Environment variable | Default | Purpose |
+| --- | --- | --- |
+| `HOST` | `127.0.0.1` | Listening address. |
+| `PORT` | `3000` or `3001` in API-only mode | Listening port. |
+| `DB_PATH` | `data/fut.sqlite` in the repository | SQLite file. Use a persistent directory when deploying. |
+| `SECURE_COOKIES` | `false` | Set to `true` when serving the application through HTTPS. |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## API
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+All endpoints are relative to `/api`. Send `X-FUT-Request: 1` with `POST` and `PUT` requests, plus `Content-Type: application/json` when sending JSON. Registration and login return an HTTP-only session cookie. Include that cookie when calling authenticated endpoints from an API client.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+| Method and path | Session | Purpose |
+| --- | --- | --- |
+| `GET /health` | Optional | Check whether the API is responding. |
+| `POST /auth/register` | Optional | Create an account with `name`, `email`, and `password`. |
+| `POST /auth/login` | Optional | Sign in with `email` and `password`. |
+| `POST /auth/logout` | Optional | Revoke the current session. |
+| `GET /me` | Required | Read your profile, points, division, and record. |
+| `GET /cards` | Required | Read the player catalog. |
+| `GET /formations` | Required | Read the formations and their ordered slots. |
+| `GET /squad` | Required | Read your saved starting XI, rating, and chemistry. |
+| `PUT /squad` | Required | Save `formationId`, ordered `playerIds`, and `captainId`. |
+| `GET /matches` | Required | Read your 20 most recent matches. |
+| `POST /matches` | Required | Simulate a match using your saved squad. Send a UUID as `id`. Reusing it returns the original result. |
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Project layout
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+| Path | Contents |
+| --- | --- |
+| `src/` | React routes, authentication forms, squad builder, collection, and profile. |
+| `server.js` | HTTP routes, session handling, and static frontend hosting. |
+| `server/auth.js` | Password hashing and session tokens. |
+| `server/database.js` | SQLite schema and persistence. |
+| `server/game.js` | Demo catalog, formation rules, chemistry, and simulation. |
